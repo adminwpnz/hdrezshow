@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HDRezka для Lampa • Установка</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101419;color:#f5f7fa;font:17px/1.55 system-ui,sans-serif}
+main{width:min(720px,90%);margin:clamp(36px,10vh,106px) auto}
+header,section{display:flex;align-items:center;gap:14px}
+header{color:#94e7cf;font-size:15px;font-weight:650}
+h1{font-size:clamp(34px,6vw,52px);letter-spacing:-.045em;line-height:1.15;margin:28px 0}
+p,li{color:#bac5d2}strong{color:#f5f7fa}
+section{padding:10px;border:1px solid #3b4651;border-radius:14px;background:#1a222b}
+input,button{font:inherit;border:0;border-radius:8px;padding:12px}
+input{flex:1;min-width:0;background:transparent;color:#fff;font:15px monospace}
+button{color:#0e2820;background:#94e7cf;font-weight:650;cursor:pointer}
+button:hover{background:#b3f4e3}
+ol{padding-left:24px;margin:32px 0}li{margin-bottom:13px;padding-left:8px}
+li::marker{font-weight:700;color:#94e7cf}
+footer{border-top:1px solid #33404d;padding-top:20px;font-size:15px;color:#aab8c5}
+@media(max-width:600px){section{flex-direction:column;align-items:stretch;gap:4px}input{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="35" height="35" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor" stroke-linejoin="round"/></svg> Плагин для Lampa · 1.2.0</header>
+<h1>HDRezka для Lampa</h1>
+<p id="hint">Скопируйте ссылку для установки плагина.</p>
+<section id="link"><input id="url" aria-label="Ссылка на плагин" readonly><button id="copy" aria-live="polite">Скопировать</button></section>
+<ol>
+<li>В Lampa откройте <strong>Настройки → Расширения → Добавить плагин</strong>.</li>
+<li>Вставьте ссылку, подтвердите установку и перезапустите Lampa.</li>
+<li>Откройте карточку фильма или сериала и выберите <strong>Смотреть → HDRezka</strong>.</li>
+</ol>
+<footer>Без сервера плагин открывает поиск HDRezka в браузере. Для встроенного плеера укажите адрес своего сервера в разделе <strong>Настройки → HDRezka</strong>. Для входа введите команду <strong>login</strong> в окне сервера, затем укажите полученный код в разделе <strong>Аккаунт → Войти по коду</strong>. Если сайт запросит проверку, откройте его в браузере.</footer>
+</main>
+<script>
+var url = document.getElementById('url'), btn = document.getElementById('copy');
+if (location.protocol === 'file:') {
+    document.getElementById('link').hidden = true;
+    document.getElementById('link').style.display = 'none';
+    document.getElementById('hint').textContent = 'Загрузите index.html и hdrezka.js в корень репозитория и включите GitHub Pages. Ссылка появится на опубликованной странице.';
+} else {
+    url.value = new URL('hdrezka.js', location.href).href;
+    url.onclick = function () { url.select(); };
+    btn.onclick = async function () {
+        url.select();
+        try {
+            await navigator.clipboard.writeText(url.value);
+            btn.textContent = 'Скопировано';
+        } catch (e) {
+            btn.textContent = 'Выделено';
+            document.getElementById('hint').textContent = 'Скопируйте выделенную ссылку вручную.';
+        }
+    };
+}
+</script>
+</body>
+</html>
